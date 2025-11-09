@@ -1,0 +1,23 @@
+# sample restaurant data
+restaurants = [
+    {"name": "Mama's Pizza", "type": "pizza", "distance": 5},
+    {"name": "Sushi Town", "type": "sushi", "distance": 9},
+    {"name": "Taco Spot", "type": "mexican", "distance": 3},
+    {"name": "Ramen House", "type": "ramen", "distance": 12}
+]
+
+food_type = input("What type of food do you want? ").lower()
+max_distance = float(input("How far are you willing to travel? "))
+
+allowed = []
+
+for r in restaurants:
+    if r["type"] == food_type and r["distance"] <= max_distance:
+        allowed.append(r)
+
+if allowed:
+    best = min(allowed, key=lambda x: x["distance"])
+    print("Best restaurant:", best["name"])
+    print("Distance:", best["distance"], "minutes away")
+else:
+    print("No nearby restaurants match your request.")
